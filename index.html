@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Warehouse Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+
+<!-- CSS EXTERNAL -->
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<div class="rack-tooltip" id="rackTooltip"></div>
+
+<div class="app-shell">
+
+  <!-- ========================
+       SIDEBAR
+       ======================== -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-box">
+        <img src="IMG/logo.png" alt="logo">
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <!-- Dashboard -->
+      <div class="nav-item active">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        </span>
+        Dashboard
+      </div>
+
+      <!-- Storage -->
+      <div class="nav-item" onclick="toggleSub(this)">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </span>
+        Storage
+        <svg style="margin-left:auto;width:12px;height:12px;stroke:var(--text-muted);fill:none;stroke-width:2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="nav-item sub-item">Product</div>
+      <div class="nav-item sub-item">Section</div>
+
+      <!-- Movements -->
+      <div class="nav-item">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        </span>
+        Movements
+      </div>
+
+      <!-- Customer -->
+      <div class="nav-item">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </span>
+        Customer
+      </div>
+
+      <!-- Report -->
+      <div class="nav-item">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </span>
+        Report
+      </div>
+
+      <!-- Setting -->
+      <div class="nav-item">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </span>
+        Setting
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================
+       MAIN
+       ======================== -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <span class="topbar-title">Dashboard</span>
+      <div class="topbar-right">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Search here…"/>
+        </div>
+        <!-- Report icon -->
+        <div class="topbar-icon-btn">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <!-- Bell -->
+        <div class="topbar-icon-btn notif-btn">
+          <div class="notif-dot"></div>
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </div>
+        <div class="avatar">AD</div>
+      </div>
+    </div>
+
+    <!-- CONTENT GRID -->
+    <div class="content">
+
+      <!-- ========================
+     COMBINED CARD: SECTION + ALERT
+     ======================== -->
+<div class="card" style="grid-column:1;grid-row:1">
+
+  <!-- ========================
+       SECTION OVERVIEW
+       ======================== -->
+  <div class="card-section">
+    <div class="card-header">
+      <div class="card-title">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        Section Overview
+      </div>
+      <button class="help-btn" onclick="toggleExplain('exp-overview')">? Penjelasan</button>
+    </div>
+
+    <div class="explain-box" id="exp-overview">
+      <strong>Section Overview</strong> adalah peta visual kondisi rak gudang secara real-time. Setiap kotak mewakili 1 slot rak. 
+      Warna menunjukkan status: <strong style="color:var(--accent-teal)">Teal</strong> = kosong (Section A), 
+      <strong style="color:var(--accent-green)">Hijau</strong> = terisi (Section B), 
+      <strong style="color:var(--accent-red)">Merah</strong> = penuh (Section C). 
+      Angka di bawah nama seksi = jumlah slot terpakai ÷ total slot. Hover untuk info, klik rak untuk detail lengkap.
+    </div>
+
+    <div class="section-cols">
+      <div class="section-col">
+        <div class="section-name">Section A</div>
+        <div class="section-count">2/12 slot terpakai</div>
+        <div class="rack-grid" id="grid-a"></div>
+      </div>
+      <div class="section-col">
+        <div class="section-name">Section B</div>
+        <div class="section-count">4/12 slot terpakai</div>
+        <div class="rack-grid" id="grid-b"></div>
+      </div>
+      <div class="section-col">
+        <div class="section-name">Section C</div>
+        <div class="section-count">12/12 slot terpakai</div>
+        <div class="rack-grid" id="grid-c"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================
+       STORAGE ALERT
+       ======================== -->
+  <div class="card-section">
+    <div class="card-header">
+      <div class="card-title">
+        <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Storage Alert
+      </div>
+      <button class="help-btn" onclick="toggleExplain('exp-alert')">? Penjelasan</button>
+    </div>
+
+    <div class="explain-box" id="exp-alert">
+      <strong>Storage Alert</strong> memantau kapasitas rak secara otomatis dan memberi peringatan dini. 
+      🟡 <strong>Peringatan</strong> (>80%): segera atur ulang penempatan barang. 
+      ❌ <strong>Penuh</strong> (100%): rak diblokir, tidak bisa menerima barang baru. 
+      ✅ <strong>Aman</strong> (&lt;80%): kapasitas masih tersedia. 
+      Klik kartu untuk navigasi langsung ke rak tersebut.
+    </div>
+
+    <div class="alert-cards" id="alert-cards"></div>
+  </div>
+
+</div>
+
+      <!-- ========================
+           COL 2: RIGHT COLUMN
+           ======================== -->
+      <div class="right-col">
+
+        <!-- RECENT ACTIVITY -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Recent Activity
+            </div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <button class="help-btn" onclick="toggleExplain('exp-activity')">? Penjelasan</button>
+              <span class="badge-24h">24H</span>
+            </div>
+          </div>
+
+          <div class="explain-box" id="exp-activity">
+            <strong>Recent Activity</strong> merangkum total volume barang masuk (inbound) dan keluar (outbound) dalam 24 jam terakhir. 
+            Persentase menunjukkan perubahan dibanding hari sebelumnya — berguna untuk memantau tren operasional harian sekilas pandang.
+          </div>
+
+          <div class="activity-cards">
+            <div class="activity-card">
+              <div class="activity-icon-wrap in">
+                <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              </div>
+              <span class="activity-trend trend-up">↑ 12%</span>
+              <div class="activity-num in">1,234</div>
+              <div class="activity-label">Barang Masuk</div>
+            </div>
+            <div class="activity-card">
+              <div class="activity-icon-wrap out">
+                <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8l5 3-5 3V8z"/></svg>
+              </div>
+              <span class="activity-trend trend-down">↓ 5%</span>
+              <div class="activity-num out">900</div>
+              <div class="activity-label">Barang Keluar</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RECENT TRANSACTION -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              Recent Transaction
+            </div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <button class="help-btn" onclick="toggleExplain('exp-tx')">? Penjelasan</button>
+              <span class="badge-24h">24H</span>
+            </div>
+          </div>
+
+          <div class="explain-box" id="exp-tx">
+            <strong>Recent Transaction</strong> menampilkan 5 transaksi terbaru secara real-time. Setiap baris mencatat nama barang, mitra bisnis (supplier/customer), jumlah unit, dan arah transaksi. 
+            Ikon <strong style="color:var(--accent-teal)">hijau</strong> = barang masuk, <strong style="color:var(--accent-red)">merah</strong> = barang keluar. Klik baris untuk detail transaksi lengkap.
+          </div>
+
+          <table class="tx-table">
+            <thead>
+              <tr>
+                <th>Barang</th>
+                <th>Partner</th>
+                <th>Qty</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="tx-body"></tbody>
+          </table>
+        </div>
+
+        <!-- TOP MOVERS -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              Top Movers
+            </div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <button class="help-btn" onclick="toggleExplain('exp-movers')">? Penjelasan</button>
+              <span class="badge-24h">24H</span>
+            </div>
+          </div>
+
+          <div class="explain-box" id="exp-movers">
+            <strong>Top Movers</strong> menampilkan barang dengan frekuensi pergerakan (masuk + keluar gabungan) tertinggi hari ini. 
+            Informasi ini krusial untuk manajemen penempatan rak — barang <em>fast-moving</em> harus ditempatkan di lokasi paling aksesibel 
+            untuk mempercepat proses picking dan meminimalisir waktu operasional.
+          </div>
+
+          <div class="movers-list" id="movers-list"></div>
+        </div>
+
+      </div><!-- end right-col -->
+
+    </div><!-- end content -->
+  </main>
+</div><!-- end app-shell -->
+
+<script>
+/* ==========================================
+   DATA
+   ========================================== */
+const sectionData = {
+  a: { filled: 2,  total: 12, colorClass: 'rack-teal'  },
+  b: { filled: 4,  total: 12, colorClass: 'rack-green' },
+  c: { filled: 12, total: 12, colorClass: 'rack-red'   }
+};
+
+const txData = [
+  { item:'Barang A', partner:'PT. Dua',   qty:'300 pcs', dir:'in'  },
+  { item:'Barang B', partner:'PT. Satu',  qty:'150 pcs', dir:'in'  },
+  { item:'Barang C', partner:'PT. Dua',   qty:'20 pcs',  dir:'in'  },
+  { item:'Barang D', partner:'PT. Empat', qty:'500 pcs', dir:'out' },
+  { item:'Barang E', partner:'PT. Tiga',  qty:'769 pcs', dir:'out' },
+];
+
+const alertData = [
+  { rack:'Rak A-01', sub:'Section A', pct:95,  status:'warn' },
+  { rack:'Rak B-01', sub:'Section B', pct:100, status:'full' },
+  { rack:'Rak C-01', sub:'Section C', pct:45,  status:'safe' },
+];
+
+const moversData = [
+  { name:'Barang A', pct:92, rank:'gold'   },
+  { name:'Barang B', pct:68, rank:'silver' },
+  { name:'Barang E', pct:55, rank:'bronze' },
+];
+
+/* ==========================================
+   BUILD RACK GRIDS
+   ========================================== */
+function buildGrid(secId, data) {
+  const container = document.getElementById('grid-' + secId);
+  const statusLabels = { 'rack-teal':'Kosong', 'rack-green':'Terisi', 'rack-red':'Penuh' };
+
+  for (let i = 1; i <= data.total; i++) {
+    const label = secId.toUpperCase() + '-' + String(i).padStart(2,'0');
+    const div = document.createElement('div');
+    div.className = 'rack-slot ' + data.colorClass;
+    div.textContent = label;
+
+    const statusText = statusLabels[data.colorClass];
+    const capacity   = Math.round((data.filled / data.total) * 100);
+
+    div.addEventListener('mouseenter', e => {
+      const t = document.getElementById('rackTooltip');
+      t.innerHTML =
+        '<strong>' + label + '</strong><br>' +
+        'Status: ' + statusText + '<br>' +
+        'Section: ' + secId.toUpperCase() + '<br>' +
+        'Kapasitas: ' + capacity + '%';
+      t.style.display = 'block';
+      t.style.left = (e.clientX + 14) + 'px';
+      t.style.top  = (e.clientY - 10) + 'px';
+    });
+
+    div.addEventListener('mousemove', e => {
+      const t = document.getElementById('rackTooltip');
+      t.style.left = (e.clientX + 14) + 'px';
+      t.style.top  = (e.clientY - 10) + 'px';
+    });
+
+    div.addEventListener('mouseleave', () => {
+      document.getElementById('rackTooltip').style.display = 'none';
+    });
+
+    div.addEventListener('click', () => {
+      alert('Detail Rak: ' + label + '\nSection: ' + secId.toUpperCase() + '\nStatus: ' + statusText);
+    });
+
+    container.appendChild(div);
+  }
+}
+
+buildGrid('a', sectionData.a);
+buildGrid('b', sectionData.b);
+buildGrid('c', sectionData.c);
+
+/* ==========================================
+   BUILD STORAGE ALERTS
+   ========================================== */
+const alertContainer = document.getElementById('alert-cards');
+const alertIcon = { warn:'⚠️', full:'❌', safe:'✅' };
+
+alertData.forEach(a => {
+  const div = document.createElement('div');
+  div.className = 'alert-card ' + a.status;
+  div.innerHTML =
+    '<div class="alert-rack-name">' + a.rack + '</div>' +
+    '<div class="alert-rack-sub">' + a.sub + '</div>' +
+    '<div class="alert-pct-row ' + a.status + '">' +
+      a.pct + '%' +
+      '<span class="alert-status-icon">' + alertIcon[a.status] + '</span>' +
+    '</div>' +
+    '<div class="alert-bar-wrap"><div class="alert-bar ' + a.status + '" style="width:' + a.pct + '%"></div></div>';
+
+  div.addEventListener('click', () => {
+    alert('Navigasi ke ' + a.rack + '\nKapasitas: ' + a.pct + '%\nStatus: ' + a.status.toUpperCase());
+  });
+
+  alertContainer.appendChild(div);
+});
+
+/* ==========================================
+   BUILD TRANSACTION TABLE
+   ========================================== */
+const txBody = document.getElementById('tx-body');
+
+txData.forEach(t => {
+  const tr = document.createElement('tr');
+  const arrow = t.dir === 'in'
+    ? '<svg viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>'
+    : '<svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>';
+
+  tr.innerHTML =
+    '<td><span class="tx-item-name">' + t.item + '</span></td>' +
+    '<td>' + t.partner + '</td>' +
+    '<td><span class="tx-qty">' + t.qty + '</span></td>' +
+    '<td class="tx-icon-cell"><div class="tx-dir-icon ' + t.dir + '">' + arrow + '</div></td>';
+
+  tr.addEventListener('click', () => {
+    alert('Detail Transaksi\nBarang: ' + t.item + '\nPartner: ' + t.partner + '\nQty: ' + t.qty + '\nJenis: ' + (t.dir==='in'?'Masuk':'Keluar'));
+  });
+
+  txBody.appendChild(tr);
+});
+
+/* ==========================================
+   BUILD TOP MOVERS
+   ========================================== */
+const moversList = document.getElementById('movers-list');
+
+moversData.forEach((m, i) => {
+  const div = document.createElement('div');
+  div.className = 'mover-row';
+  div.innerHTML =
+    '<div class="mover-rank ' + m.rank + '">' + (i+1) + '</div>' +
+    '<div class="mover-name">' + m.name + '</div>' +
+    '<div class="mover-bar-wrap"><div class="mover-bar" style="width:' + m.pct + '%"></div></div>' +
+    '<div class="mover-pct">' + m.pct + '%</div>';
+
+  moversList.appendChild(div);
+});
+
+/* ==========================================
+   TOGGLE EXPLANATION BOXES
+   ========================================== */
+function toggleExplain(id) {
+  const el = document.getElementById(id);
+  el.style.display = el.style.display === 'block' ? 'none' : 'block';
+}
+
+/* ==========================================
+   NAV ACTIVE STATE
+   ========================================== */
+document.querySelectorAll('.nav-item:not(.sub-item)').forEach(item => {
+  item.addEventListener('click', function() {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
